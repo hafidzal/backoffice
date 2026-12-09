@@ -1,0 +1,140 @@
+@let current = query();
+@let list = result();
+
+<main>
+  <header>
+    <h1>Employee List</h1>
+    <a routerLink="/employees/new" queryParamsHandling="preserve">
+      Add Employee
+    </a>
+  </header>
+
+  <form (submit)="$event.preventDefault(); search(nameInput.value, groupInput.value)">
+    <div>
+      <label for="employee-name">Nama</label>
+      <input id="employee-name" #nameInput type="search" [value]="current.name" />
+    </div>
+
+    <div>
+      <label for="employee-group">Group</label>
+      <select id="employee-group" #groupInput>
+        <option value="" [selected]="current.group === ''">Semua grup</option>
+        @for (group of groups; track group) {
+          <option [value]="group" [selected]="current.group === group">
+            {{ group }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <button type="submit">Cari</button>
+  </form>
+
+  <div role="status">
+    @if (notice(); as message) {
+      <p
+        class="notice"
+        [class.notice-edit]="message.action === 'edit'"
+        [class.notice-delete]="message.action === 'delete'"
+      >
+        {{ message.action === 'edit' ? 'Simulasi edit' : 'Simulasi delete' }}
+        untuk {{ message.username }}.
+      </p>
+    }
+  </div>
+
+  <div>
+    <label for="page-size">Baris per halaman</label>
+    <select id="page-size" #pageSize (change)="changePageSize(pageSize.value)">
+      <option value="10" [selected]="current.pageSize === 10">10</option>
+      <option value="25" [selected]="current.pageSize === 25">25</option>
+      <option value="50" [selected]="current.pageSize === 50">50</option>
+    </select>
+  </div>
+
+  @if (list.total === 0) {
+    <p>Tidak ada employee yang cocok dengan filter.</p>
+  } @else {
+    <p>{{ list.total }} employee ditemukan</p>
+
+    <div class="table-scroll">
+      <table aria-label="Hasil pencarian employee">
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              [attr.aria-sort]="current.sortBy === 'name'
+                ? (current.sortDirection === 'asc' ? 'ascending' : 'descending')
+                : null"
+            >
+              <button type="button" (click)="sortBy('name')">
+                Nama
+                @if (current.sortBy === 'name') {
+                  <span aria-hidden="true">{{ current.sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                }
+              </button>
+            </th>
+            <th scope="col">Group</th>
+            <th
+              scope="col"
+              [attr.aria-sort]="current.sortBy === 'basicSalary'
+                ? (current.sortDirection === 'asc' ? 'ascending' : 'descending')
+                : null"
+            >
+              <button type="button" (click)="sortBy('basicSalary')">
+                Gaji pokok
+                @if (current.sortBy === 'basicSalary') {
+                  <span aria-hidden="true">{{ current.sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                }
+              </button>
+            </th>
+            <th scope="col">Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (employee of list.rows; track employee.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  [routerLink]="['/employees', employee.id]"
+                  queryParamsHandling="preserve"
+                >
+                  {{ employee.firstName }} {{ employee.lastName }}
+                </a>
+              </th>
+              <td>{{ employee.group }}</td>
+              <td>{{ employee.basicSalary }}</td>
+              <td>
+                <button type="button" (click)="notify('edit', employee.username)">
+                  Edit
+                </button>
+                <button type="button" (click)="notify('delete', employee.username)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav aria-label="Halaman tabel employee">
+      <button
+        type="button"
+        [disabled]="list.page === 1"
+        (click)="changePage(list.page - 1)"
+      >
+        Sebelumnya
+      </button>
+      <span>Halaman {{ list.page }} dari {{ list.totalPages }}</span>
+      <button
+        type="button"
+        [disabled]="list.page === list.totalPages"
+        (click)="changePage(list.page + 1)"
+      >
+        Berikutnya
+      </button>
+    </nav>
+  }
+</main>

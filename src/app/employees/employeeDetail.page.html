@@ -1,0 +1,55 @@
+<main>
+  <h1>Detail Employee</h1>
+
+  @if (detail(); as data) {
+    <dl class="employee-details">
+      <div>
+        <dt>Username</dt>
+        <dd>{{ data.employee.username }}</dd>
+      </div>
+      <div>
+        <dt>Nama depan</dt>
+        <dd>{{ data.employee.firstName }}</dd>
+      </div>
+      <div>
+        <dt>Nama belakang</dt>
+        <dd>{{ data.employee.lastName }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ data.employee.email }}</dd>
+      </div>
+      <div>
+        <dt>Tanggal lahir</dt>
+        <dd>{{ data.formattedBirthDate }}</dd>
+      </div>
+      <div>
+        <dt>Gaji pokok</dt>
+        <dd>{{ data.formattedSalary }}</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>{{ data.employee.status }}</dd>
+      </div>
+      <div>
+        <dt>Group</dt>
+        <dd>{{ data.employee.group }}</dd>
+      </div>
+      <div>
+        <dt>Description</dt>
+        <dd>{{ data.formattedDescription }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p>Employee tidak ditemukan.</p>
+  }
+
+  <a
+    class="back-link"
+    routerLink="/employees"
+    queryParamsHandling="preserve"
+    aria-label="OK, kembali ke Employee List"
+  >
+    OK
+  </a>
+</main>
