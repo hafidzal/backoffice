@@ -1,0 +1,19 @@
+@use 'tokens' as tokens;
+
+@mixin primary-action {
+  border: tokens.$stroke-panel;
+  background: tokens.$accent-primary;
+  color: tokens.$text-primary;
+  box-shadow: tokens.$shadow-action;
+  font-weight: tokens.$font-weight-bold;
+  cursor: pointer;
+
+  &:hover {
+    background: tokens.$accent-primary-hover;
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 tokens.$border-strong;
+  }
+}

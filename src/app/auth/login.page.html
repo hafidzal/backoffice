@@ -1,53 +1,60 @@
 <main>
-  <h1>Login</h1>
-
-  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div>
-      <label for="username">Username</label>
-      <input
-        id="username"
-        type="text"
-        formControlName="username"
-        autocomplete="username"
-        required
-        [attr.aria-invalid]="form.controls.username.touched && form.controls.username.invalid"
-        [attr.aria-describedby]="
-          form.controls.username.touched && form.controls.username.invalid
-            ? 'username-error'
-            : null
-        "
-      />
-
-      @if (form.controls.username.touched && form.controls.username.invalid) {
-        <p id="username-error">Username wajib diisi.</p>
-      }
+  <div class="login-shell">
+    <div class="login-brand">
+      <p>Backoffice</p>
+      <strong>Employee<br />management</strong>
+      <div class="login-art" aria-hidden="true"></div>
     </div>
 
-    <div>
-      <label for="password">Password</label>
-      <input
-        id="password"
-        type="password"
-        formControlName="password"
-        autocomplete="current-password"
-        required
-        [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
-        [attr.aria-describedby]="
-          form.controls.password.touched && form.controls.password.invalid
-            ? 'password-error'
-            : null
-        "
-      />
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h1>Login</h1>
+      <div>
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          required
+          [attr.aria-invalid]="form.controls.username.touched && form.controls.username.invalid"
+          [attr.aria-describedby]="
+            form.controls.username.touched && form.controls.username.invalid
+              ? 'username-error'
+              : null
+          "
+        />
 
-      @if (form.controls.password.touched && form.controls.password.invalid) {
-        <p id="password-error">Password wajib diisi.</p>
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <p id="username-error">Username wajib diisi.</p>
+        }
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          required
+          [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          [attr.aria-describedby]="
+            form.controls.password.touched && form.controls.password.invalid
+              ? 'password-error'
+              : null
+          "
+        />
+
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <p id="password-error">Password wajib diisi.</p>
+        }
+      </div>
+
+      @if (loginFailed()) {
+        <p role="alert">Username atau password salah.</p>
       }
-    </div>
 
-    @if (loginFailed()) {
-      <p role="alert">Username atau password salah.</p>
-    }
-
-    <button type="submit">Login</button>
-  </form>
+      <button type="submit">Login</button>
+    </form>
+  </div>
 </main>

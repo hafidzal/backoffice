@@ -1,0 +1,49 @@
+$bg-canvas: #fcf6eb;
+$bg-surface: #fffdf8;
+$bg-surface-subtle: #f7f0ff;
+$bg-muted: #f1eae0;
+
+$text-primary: #241c30;
+$text-secondary: #62596c;
+$border-subtle: #d9cfde;
+$border-strong: $text-primary;
+$border-control: #746a7f;
+
+$accent-primary: #ff865b;
+$accent-primary-hover: #ffaa88;
+$accent-primary-tint: #ffe5d8;
+$accent-lavender: #d8ccff;
+$accent-yellow: #ffe476;
+$accent-mint: #b9efd8;
+$accent-focus: #5732c5;
+
+$status-danger: #dc2626;
+$status-danger-ink: #7a2e2e;
+$status-danger-bg: #fee2e2;
+
+$font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+$font-page-title: clamp(2.25rem, 5vw, 4rem);
+$font-body: 0.875rem;
+$font-label: 0.75rem;
+$font-weight-semibold: 600;
+$font-weight-bold: 800;
+$line-height-title: 1.05;
+$line-height-body: 1.5;
+$tracking-title: -0.055em;
+
+$space-4: 0.25rem;
+$space-8: 0.5rem;
+$space-12: 0.75rem;
+$space-16: 1rem;
+$space-20: 1.25rem;
+$space-24: 1.5rem;
+$space-32: 2rem;
+$space-48: 3rem;
+$space-64: 4rem;
+
+$radius-lg: 16px;
+$radius-md: 8px;
+$control-min-height: 2.75rem;
+$stroke-panel: 2px solid $border-strong;
+$shadow-panel: 6px 6px 0 $border-strong;
+$shadow-action: 3px 3px 0 $border-strong;

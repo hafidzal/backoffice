@@ -2,54 +2,61 @@
   <h1>Detail Employee</h1>
 
   @if (detail(); as data) {
-    <dl class="employee-details">
-      <div>
-        <dt>Username</dt>
-        <dd>{{ data.employee.username }}</dd>
-      </div>
-      <div>
-        <dt>Nama depan</dt>
-        <dd>{{ data.employee.firstName }}</dd>
-      </div>
-      <div>
-        <dt>Nama belakang</dt>
-        <dd>{{ data.employee.lastName }}</dd>
-      </div>
-      <div>
-        <dt>Email</dt>
-        <dd>{{ data.employee.email }}</dd>
-      </div>
-      <div>
-        <dt>Tanggal lahir</dt>
-        <dd>{{ data.formattedBirthDate }}</dd>
-      </div>
-      <div>
-        <dt>Gaji pokok</dt>
-        <dd>{{ data.formattedSalary }}</dd>
-      </div>
-      <div>
-        <dt>Status</dt>
-        <dd>{{ data.employee.status }}</dd>
-      </div>
-      <div>
-        <dt>Group</dt>
-        <dd>{{ data.employee.group }}</dd>
-      </div>
-      <div>
-        <dt>Description</dt>
-        <dd>{{ data.formattedDescription }}</dd>
-      </div>
-    </dl>
+    <article class="profile" aria-labelledby="employee-name">
+      <header class="profile-heading">
+        <span class="profile-initials" aria-hidden="true">
+          {{ data.employee.firstName.slice(0, 1) }}{{ data.employee.lastName.slice(0, 1) }}
+        </span>
+        <h2 id="employee-name">{{ data.employee.firstName }} {{ data.employee.lastName }}</h2>
+        <span class="profile-status" [class.profile-status-active]="data.employee.status === 'Active'">
+          {{ data.employee.status }}
+        </span>
+      </header>
+
+      <dl class="employee-details">
+        <div>
+          <dt>Username</dt>
+          <dd>{{ data.employee.username }}</dd>
+        </div>
+        <div>
+          <dt>Nama depan</dt>
+          <dd>{{ data.employee.firstName }}</dd>
+        </div>
+        <div>
+          <dt>Nama belakang</dt>
+          <dd>{{ data.employee.lastName }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ data.employee.email }}</dd>
+        </div>
+        <div>
+          <dt>Tanggal lahir</dt>
+          <dd>{{ data.formattedBirthDate }}</dd>
+        </div>
+        <div>
+          <dt>Gaji pokok</dt>
+          <dd>{{ data.formattedSalary }}</dd>
+        </div>
+        <div>
+          <dt>Group</dt>
+          <dd>{{ data.employee.group }}</dd>
+        </div>
+        <div>
+          <dt>Description</dt>
+          <dd>{{ data.formattedDescription }}</dd>
+        </div>
+      </dl>
+    </article>
   } @else {
-    <p>Employee tidak ditemukan.</p>
+    <p class="missing-profile">Employee tidak ditemukan.</p>
   }
 
   <a
     class="back-link"
     routerLink="/employees"
     queryParamsHandling="preserve"
-    aria-label="OK, kembali ke Employee List"
   >
-    OK
+    Kembali ke Employee List
   </a>
 </main>

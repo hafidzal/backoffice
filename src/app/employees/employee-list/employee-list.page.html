@@ -43,21 +43,22 @@
     }
   </div>
 
-  <div>
-    <label for="page-size">Baris per halaman</label>
-    <select id="page-size" #pageSize (change)="changePageSize(pageSize.value)">
-      <option value="10" [selected]="current.pageSize === 10">10</option>
-      <option value="25" [selected]="current.pageSize === 25">25</option>
-      <option value="50" [selected]="current.pageSize === 50">50</option>
-    </select>
+  <div class="list-toolbar">
+    <p class="result-count" role="status"><strong>{{ list.total }}</strong> employee ditemukan</p>
+    <div class="page-size">
+      <label for="page-size">Baris per halaman</label>
+      <select id="page-size" #pageSize (change)="changePageSize(pageSize.value)">
+        <option value="10" [selected]="current.pageSize === 10">10</option>
+        <option value="25" [selected]="current.pageSize === 25">25</option>
+        <option value="50" [selected]="current.pageSize === 50">50</option>
+      </select>
+    </div>
   </div>
 
   @if (list.total === 0) {
-    <p>Tidak ada employee yang cocok dengan filter.</p>
+    <p class="empty-state">Tidak ada employee yang cocok dengan filter.</p>
   } @else {
-    <p>{{ list.total }} employee ditemukan</p>
-
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Daftar hasil pencarian">
       <table aria-label="Hasil pencarian employee">
         <thead>
           <tr>
@@ -77,6 +78,7 @@
             <th scope="col">Group</th>
             <th
               scope="col"
+              class="salary"
               [attr.aria-sort]="current.sortBy === 'basicSalary'
                 ? (current.sortDirection === 'asc' ? 'ascending' : 'descending')
                 : null"
@@ -104,14 +106,24 @@
                 </a>
               </th>
               <td>{{ employee.group }}</td>
-              <td>{{ employee.basicSalary }}</td>
+              <td class="salary">{{ employee.basicSalary }}</td>
               <td>
-                <button type="button" (click)="notify('edit', employee.username)">
-                  Edit
-                </button>
-                <button type="button" (click)="notify('delete', employee.username)">
-                  Delete
-                </button>
+                <div class="row-actions">
+                  <button
+                    class="edit-action"
+                    type="button"
+                    (click)="notify('edit', employee.username)"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    class="delete-action"
+                    type="button"
+                    (click)="notify('delete', employee.username)"
+                  >
+                    Delete
+                  </button>
+                </div>
               </td>
             </tr>
           }

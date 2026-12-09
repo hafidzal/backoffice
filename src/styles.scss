@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/tokens' as tokens;
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+html {
+  background: tokens.$bg-canvas;
+  color: tokens.$text-primary;
+  font-family: tokens.$font-family;
+}
+
+body {
+  margin: 0;
+  font-size: tokens.$font-body;
+  line-height: tokens.$line-height-body;
+}
+
+h1 {
+  font-size: tokens.$font-page-title;
+  font-weight: tokens.$font-weight-bold;
+  line-height: tokens.$line-height-title;
+  letter-spacing: tokens.$tracking-title;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid tokens.$accent-focus;
+  outline-offset: 2px;
+}
