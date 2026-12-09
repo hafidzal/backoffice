@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { EmployeeService } from './employee.service';
+import { EmployeeService } from '../employee.service';
 
 const salaryFormatter = new Intl.NumberFormat('id-ID', {
   style: 'currency',
@@ -24,8 +24,8 @@ function formatDateTime(value: string): string {
 @Component({
   selector: 'app-employee-detail-page',
   imports: [RouterLink],
-  templateUrl: './employeeDetail.page.html',
-  styleUrl: './employeeDetail.page.scss',
+  templateUrl: './employee-detail.page.html',
+  styleUrl: './employee-detail.page.scss',
 })
 export class EmployeeDetailPage {
   private readonly route = inject(ActivatedRoute);

@@ -1,4 +1,4 @@
-import type { Employee } from './employee.model';
+import type { Employee } from '../employee.model';
 
 export interface EmployeeListQuery {
   name: string;

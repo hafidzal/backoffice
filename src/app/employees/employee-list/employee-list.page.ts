@@ -2,9 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { getEmployeeList, type EmployeeListQuery } from './employeeList.query';
-import { EMPLOYEE_GROUPS } from './employee.seed';
-import { EmployeeService } from './employee.service';
+import { getEmployeeList, type EmployeeListQuery } from './employee-list.query';
+import { EMPLOYEE_GROUPS } from '../employee.seed';
+import { EmployeeService } from '../employee.service';
 
 function readPageSize(value: string | null): EmployeeListQuery['pageSize'] {
   const size = Number(value);
@@ -14,8 +14,8 @@ function readPageSize(value: string | null): EmployeeListQuery['pageSize'] {
 @Component({
   selector: 'app-employee-list-page',
   imports: [RouterLink],
-  templateUrl: './employeeList.page.html',
-  styleUrl: './employeeList.page.scss',
+  templateUrl: './employee-list.page.html',
+  styleUrl: './employee-list.page.scss',
 })
 export class EmployeeListPage {
   private readonly route = inject(ActivatedRoute);

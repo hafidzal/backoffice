@@ -20,7 +20,7 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () =>
-          import('./employees/employeeList.page').then(
+          import('./employees/employee-list/employee-list.page').then(
             (module) => module.EmployeeListPage,
           ),
       },
@@ -34,7 +34,7 @@ export const routes: Routes = [
       {
         path: ':id',
         loadComponent: () =>
-          import('./employees/employeeDetail.page').then(
+          import('./employees/employee-detail/employee-detail.page').then(
             (module) => module.EmployeeDetailPage,
           ),
       },
