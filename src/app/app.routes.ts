@@ -24,13 +24,13 @@ export const routes: Routes = [
             (module) => module.EmployeeListPage,
           ),
       },
-    //   {
-    //     path: 'new',
-    //     loadComponent: () =>
-    //       import('./employees/add-employee.page').then(
-    //         (module) => module.AddEmployeePage,
-    //       ),
-    //   },
+      {
+        path: 'new',
+        loadComponent: () =>
+          import('./employees/employee-add/employee-add.page').then(
+            (module) => module.EmployeeAddPage,
+          ),
+      },
       {
         path: ':id',
         loadComponent: () =>

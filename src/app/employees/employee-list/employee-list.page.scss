@@ -183,20 +183,23 @@ tbody a {
 
 .edit-action {
   border-color: tokens.$border-strong;
-  background: tokens.$accent-lavender;
+  background: tokens.$accent-yellow;
   font-weight: tokens.$font-weight-semibold;
 
   &:hover {
-    background: tokens.$bg-surface-subtle;
+    background: tokens.$accent-yellow-tint;
   }
 }
 
 .delete-action {
   border-color: tokens.$status-danger;
+  background: tokens.$status-danger-bg;
   color: tokens.$status-danger-ink;
 
   &:hover {
-    background: tokens.$status-danger-bg;
+    border-color: tokens.$status-danger-ink;
+    background: tokens.$status-danger-ink;
+    color: tokens.$bg-surface;
   }
 }
 
@@ -229,12 +232,13 @@ button:disabled {
 }
 
 .notice-edit {
-  background: tokens.$accent-primary-tint;
-  border-color: tokens.$accent-primary;
+  background: tokens.$accent-yellow-tint;
+  border-color: tokens.$accent-yellow;
 }
 
 .notice-delete {
   background: tokens.$status-danger-bg;
+  border-color: tokens.$status-danger;
   color: tokens.$status-danger-ink;
 }
 

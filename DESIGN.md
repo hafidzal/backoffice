@@ -12,15 +12,14 @@ Gumroad is a reference for saturated blocks, strong outlines, and playful geomet
 | --- | --- | --- | --- |
 | Cream canvas | `$bg-canvas` | `#FCF6EB` | App background |
 | Reading surface | `$bg-surface` | `#FFFDF8` | Form fields, table rows, profile data |
-| Subtle hover | `$bg-surface-subtle` | `#F7F0FF` | Row hover, Edit hover, and neutral controls |
+| Subtle hover | `$bg-surface-subtle` | `#F7F0FF` | Row hover and neutral controls |
 | Muted surface | `$bg-muted` | `#F1EAE0` | Disabled pagination and neutral profile status |
 | Ink and frame | `$text-primary` / `$border-strong` | `#241C30` | Titles, text, key outlines, hard shadows |
 | Secondary ink | `$text-secondary` | `#62596C` | Field labels and disabled controls |
 | Borders | `$border-subtle` / `$border-control` | `#D9CFDE` / `#746A7F` | Data dividers and control outlines |
 | Coral | `$accent-primary` / `$accent-primary-hover` | `#FF865B` / `#FFAA88` | Primary action and hover |
-| Coral tint | `$accent-primary-tint` | `#FFE5D8` | Edit feedback |
-| Lavender | `$accent-lavender` | `#D8CCFF` | Login identity panel, directory header, table header, profile header, Edit button |
-| Yellow | `$accent-yellow` | `#FFE476` | Filter panel, selected sort control, profile initials |
+| Lavender | `$accent-lavender` | `#D8CCFF` | Login identity panel, directory header, table header, profile header |
+| Yellow | `$accent-yellow` / `$accent-yellow-tint` | `#FFE476` / `#FFF4C2` | Filter panel, selected sort control, profile initials, Edit button and feedback |
 | Mint | `$accent-mint` | `#B9EFD8` | Result count, Active status, orbital motif |
 | Focus violet | `$accent-focus` | `#5732C5` | Keyboard focus and record link underline |
 | Danger | `$status-danger` / `$status-danger-ink` / `$status-danger-bg` | `#DC2626` / `#7A2E2E` / `#FEE2E2` | Invalid fields, failed sign-in, Delete outline, hover, and feedback |
@@ -48,9 +47,19 @@ Gumroad is a reference for saturated blocks, strong outlines, and playful geomet
 | Header | Use a lavender block with the large Employee List title and coral Add Employee link. Keep actions collected at the end of the header on wide screens and let the title and action wrap on narrow screens. |
 | Filters | Put name search and group selection inside a yellow panel with labels above white inputs. Align Cari with the fields when space permits. Preserve the current query when the table changes page or sort. |
 | Result controls | Put the live result count in a mint chip and align the page-size selector opposite it. On narrow screens the selector and result count wrap as whole units. |
-| Table | Use a lavender header and warm white data rows with restrained dividers. The sorted column shows a yellow control, direction arrow, and `aria-sort`. Underline employee names to identify detail links. Align salary at the trailing edge with tabular figures. Group the row actions with a filled lavender Edit button and a red-outlined Delete button. Edit lightens on hover, and Delete takes on a pale red fill. |
+| Table | Use a lavender header and warm white data rows with restrained dividers. The sorted column shows a yellow control, direction arrow, and `aria-sort`. Underline employee names to identify detail links. Align salary at the trailing edge with tabular figures. Group the row actions with a yellow Edit button and a red-tinted Delete button. Edit lightens on hover, and Delete takes on a dark red fill. |
 | Scroll and pagination | Keep horizontal overflow inside the focusable table container. Place previous, current page, and next below it. Show boundary buttons disabled. Below `36rem`, distribute the pagination controls across the available width and allow wrapping. |
-| Feedback | For zero results, show the count and an outlined empty panel while keeping filters available. Use coral-tinted Edit feedback and red-tinted Delete feedback. Both actions are simulations. The existing Add Employee link is visible; the add route is still pending. |
+| Feedback | For zero results, show the count and an outlined empty panel while keeping filters available. Use yellow Edit feedback and red Delete feedback. Both actions are simulations. |
+
+### Add Employee · `/employees/new`
+
+| Area | Specification |
+| --- | --- |
+| Frame | Use a lavender title band above a warm white form. Keep the dark outline, rounded corners, and hard offset shadow consistent with Employee Detail. |
+| Fields | Group fields into employee identity and work details. Use permanent labels, a two-column grid, and tabular figures for salary and date inputs. |
+| Group search | Place the group search and selector side by side in a yellow panel. Show a short message when no groups match. |
+| Validation | Show red outlines and inline feedback on invalid fields after interaction or an unsuccessful submit. Keep keyboard focus visible on all controls. |
+| Actions and mobile | Use a neutral outlined Cancel link and a coral Save button. Keep both actions in the form footer. At `38rem` and below, stack the fields and let both actions share the available width. |
 
 ### Employee Detail · `/employees/:id`
 
@@ -58,7 +67,7 @@ Gumroad is a reference for saturated blocks, strong outlines, and playful geomet
 | --- | --- |
 | Hierarchy | Put Detail Employee above the profile card. Use a lavender identity band with a yellow initials tile, the employee’s full name, and their status. Active is mint; other statuses use the muted surface. |
 | Record | Present the existing fields as label–value pairs inside a warm white panel, with a two-column grid and thin row dividers. Use tabular figures for salary and dates. Allow long names and emails to wrap. |
-| Return | Place the coral Kembali ke Employee List action below the profile. Preserve the list’s query parameters when returning. |
+| Return | Place the coral OK action below the profile. Preserve the list’s query parameters when returning. |
 | Mobile and missing record | At `38rem` and below, use a single column for the record fields. Let the status wrap within the header as needed. If the ID is unavailable, show a bordered message and the same return action. |
 
 ## SCSS structure

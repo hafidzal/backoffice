@@ -1,0 +1,203 @@
+@let fields = form.controls;
+@let usernameInvalid = fields.username.touched && fields.username.invalid;
+@let firstNameInvalid = fields.firstName.touched && fields.firstName.invalid;
+@let lastNameInvalid = fields.lastName.touched && fields.lastName.invalid;
+@let emailInvalid = fields.email.touched && fields.email.invalid;
+@let birthDateInvalid = fields.birthDate.touched && fields.birthDate.invalid;
+@let salaryInvalid = fields.basicSalary.touched && fields.basicSalary.invalid;
+@let statusInvalid = fields.status.touched && fields.status.invalid;
+@let groupInvalid = fields.group.touched && fields.group.invalid;
+@let descriptionInvalid = fields.description.touched && fields.description.invalid;
+
+<main>
+  <form [formGroup]="form" (ngSubmit)="save()" aria-labelledby="add-employee-title" novalidate>
+    <header class="form-header">
+      <h1 id="add-employee-title">Add Employee</h1>
+    </header>
+
+    <div class="form-body">
+      <fieldset>
+        <legend>Identitas karyawan</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="first-name">Nama depan</label>
+            <input
+              id="first-name"
+              type="text"
+              formControlName="firstName"
+              required
+              [attr.aria-invalid]="firstNameInvalid"
+              [attr.aria-describedby]="firstNameInvalid ? 'first-name-error' : null"
+            />
+            @if (firstNameInvalid) {
+              <p id="first-name-error" class="field-error">Masukkan nama depan.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="last-name">Nama belakang</label>
+            <input
+              id="last-name"
+              type="text"
+              formControlName="lastName"
+              required
+              [attr.aria-invalid]="lastNameInvalid"
+              [attr.aria-describedby]="lastNameInvalid ? 'last-name-error' : null"
+            />
+            @if (lastNameInvalid) {
+              <p id="last-name-error" class="field-error">Masukkan nama belakang.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              required
+              [attr.aria-invalid]="usernameInvalid"
+              [attr.aria-describedby]="usernameInvalid ? 'username-error' : null"
+            />
+            @if (usernameInvalid) {
+              <p id="username-error" class="field-error">Masukkan username.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              required
+              [attr.aria-invalid]="emailInvalid"
+              [attr.aria-describedby]="emailInvalid ? 'email-error' : null"
+            />
+            @if (emailInvalid) {
+              <p id="email-error" class="field-error">Masukkan alamat email yang valid.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="birth-date">Tanggal lahir</label>
+            <input
+              id="birth-date"
+              type="datetime-local"
+              formControlName="birthDate"
+              [attr.max]="maxBirthDate"
+              required
+              [attr.aria-invalid]="birthDateInvalid"
+              [attr.aria-describedby]="birthDateInvalid ? 'birth-date-error' : null"
+            />
+            @if (birthDateInvalid) {
+              <p id="birth-date-error" class="field-error">
+                @if (fields.birthDate.hasError('futureBirthDate')) {
+                  Tanggal lahir tidak boleh melewati hari ini.
+                } @else {
+                  Masukkan tanggal dan waktu lahir yang valid.
+                }
+              </p>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Data pekerjaan</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="basic-salary">Gaji pokok</label>
+            <input
+              id="basic-salary"
+              type="number"
+              step="any"
+              formControlName="basicSalary"
+              required
+              [attr.aria-invalid]="salaryInvalid"
+              [attr.aria-describedby]="salaryInvalid ? 'salary-error' : null"
+            />
+            @if (salaryInvalid) {
+              <p id="salary-error" class="field-error">Masukkan gaji pokok dalam angka.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="status">Status</label>
+            <select
+              id="status"
+              formControlName="status"
+              required
+              [attr.aria-invalid]="statusInvalid"
+              [attr.aria-describedby]="statusInvalid ? 'status-error' : null"
+            >
+              <option value="">Pilih status</option>
+              @for (status of statuses; track status) {
+                <option [value]="status">{{ status }}</option>
+              }
+            </select>
+            @if (statusInvalid) {
+              <p id="status-error" class="field-error">Pilih status employee.</p>
+            }
+          </div>
+
+          <div class="group-panel form-grid">
+            <div class="field">
+              <label for="group-search">Cari group</label>
+              <input
+                id="group-search"
+                #groupSearchInput
+                type="search"
+                [value]="groupSearch()"
+                (input)="groupSearch.set(groupSearchInput.value)"
+              />
+            </div>
+
+            <div class="field">
+              <label for="group">Group</label>
+              <select
+                id="group"
+                formControlName="group"
+                required
+                [attr.aria-invalid]="groupInvalid"
+                [attr.aria-describedby]="groupInvalid ? 'group-error' : null"
+              >
+                <option value="">Pilih group</option>
+                @for (group of filteredGroups(); track group) {
+                  <option [value]="group">{{ group }}</option>
+                }
+              </select>
+              @if (groupInvalid) {
+                <p id="group-error" class="field-error">Pilih group dari daftar.</p>
+              }
+            </div>
+
+            @if (filteredGroups().length === 0) {
+              <p class="group-empty" role="status">Tidak ada group yang cocok.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <input
+              id="description"
+              type="datetime-local"
+              formControlName="description"
+              required
+              [attr.aria-invalid]="descriptionInvalid"
+              [attr.aria-describedby]="descriptionInvalid ? 'description-error' : null"
+            />
+            @if (descriptionInvalid) {
+              <p id="description-error" class="field-error">Masukkan tanggal dan waktu yang valid.</p>
+            }
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/employees" queryParamsHandling="preserve">Cancel</a>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+</main>
